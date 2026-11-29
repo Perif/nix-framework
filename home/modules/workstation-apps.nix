@@ -38,10 +38,12 @@ in
     };
   };
 
-  home.packages =
-    lib.optionals features.devCore [ pkgs.hyperfine ]
-    ++ lib.optionals settings.features.wine [
-      pkgs.wineWow64Packages.stable
-      pkgs.winetricks
-    ];
+  home.packages = [
+    pkgs.vlc
+  ]
+  ++ lib.optionals features.devCore [ pkgs.hyperfine ]
+  ++ lib.optionals settings.features.wine [
+    pkgs.wineWow64Packages.stable
+    pkgs.winetricks
+  ];
 }
